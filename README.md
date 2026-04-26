@@ -1,19 +1,20 @@
-# supply-chain-sentinel
+# Supply Chain Sentinel
 
-Master real-world supply chain attacks through interactive challenges. A CTF-style security training game that teaches defensive strategies against typosquatting, malicious updates, and dependency poisoning.
+**Interactive CTF-style security training game. Learn to defend against real-world supply chain attacks.**
 
 ## What is this?
 
-Supply Chain Sentinel is a hands-on security training platform that gamifies defense against real attack vectors targeting software dependencies. Players progress through 12 scenario-based challenges that mirror actual supply chain threats—from subtle typosquatting to sophisticated subdependency poisoning. Each challenge includes an explainer on how the attack works and why it matters, making it equally valuable for security beginners and seasoned developers.
+Supply Chain Sentinel is a hands-on learning platform where you defend a fictional company against authentic supply chain attack vectors. Through 12 progressive challenges covering typosquatting, malicious updates, subdependency poisoning, and protestware, you'll develop practical security intuition. Each challenge includes safe, sandboxed code execution and educational explainers to understand the attack mechanics.
 
 ## Features
 
-- **12 Progressive Challenges** – Covering typosquatting, malicious package updates, install script exploits, subdependency poisoning, and protestware
-- **Safe In-Browser Execution** – Sandpack sandbox environment eliminates security risks while demonstrating real attack patterns
-- **GitHub-Powered Leaderboards** – Shareable scores and competitive rankings
-- **Achievement Badges** – Verifiable badges for social sharing and professional portfolios
-- **Educational Explainers** – "How this attack works" breakdowns after each challenge
-- **Responsive Design** – Works seamlessly on desktop and mobile devices
+- **12 Progressive Challenges** – Scenario-based levels covering typosquatting, malicious package updates, subdependency poisoning, install scripts, and protestware
+- **Safe Sandbox Execution** – Run and test code securely in-browser using Sandpack; no actual malicious code executed
+- **Real Package Data** – Authentic npm and PyPI package metadata for realistic threat scenarios
+- **GitHub Leaderboard** – Compete globally and track your progress
+- **Shareable Badges** – Export achievement badges to prove your security knowledge
+- **Detailed Explanations** – After each level, learn how the attack works and mitigation strategies
+- **Security Audit Reports** – Generate exportable reports of your defense performance
 
 ## Quick Start
 
@@ -27,60 +28,55 @@ cd supply-chain-sentinel
 # Install dependencies
 npm install
 
-# Configure environment
+# Set up environment variables
 cp .env.example .env.local
-# Add your GitHub API credentials and Leaderboard DB URL to .env.local
 
 # Start the development server
 npm run dev
 ```
 
-The application will be available at `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Prerequisites
+### Environment Setup
 
-- Node.js 18+
-- GitHub account (for leaderboard authentication)
-- Optional: Supabase or similar database for leaderboard persistence
+Configure `.env.local` with:
+```
+NEXT_PUBLIC_GITHUB_TOKEN=your_github_token
+NEXT_PUBLIC_LEADERBOARD_REPO=your_username/leaderboard
+```
 
 ## Usage
 
-### Playing a Challenge
-
-1. Navigate to a challenge from the homepage
-2. Read the scenario and attack description
-3. Analyze the vulnerable code in the editor
-4. Identify and fix the security flaw
-5. Submit your solution to receive feedback
-6. View the explainer to learn the underlying attack mechanism
+1. **Start a Challenge** – Select a challenge from the dashboard
+2. **Analyze the Attack** – Review the malicious package or dependency scenario
+3. **Write Defense Logic** – Use the in-browser editor to identify or block the threat
+4. **Test Your Solution** – Execute safely in the sandbox environment
+5. **Learn** – Read the detailed explanation of the attack vector and best practices
+6. **Compete** – Submit your score to the global leaderboard
 
 ### Example Challenge Flow
 
 ```
-Challenge: "Catch the Typosquatter"
-├─ Scenario: Your company uses 'lodash-es' but an attacker published 'lodash-es-pro'
-├─ Task: Identify the malicious package and fix package.json
-├─ Sandbox: Safe code execution shows the attack in action
-└─ Explainer: Why typosquatting works and how to prevent it
-```
-
-### Leaderboard Integration
-
-Scores automatically sync to the GitHub-powered leaderboard. Share your achievement badge:
-
-```markdown
-![I defended against supply chain attacks!](https://supply-chain-sentinel.dev/badge/level-12)
+Challenge: "Typosquatting Detector"
+→ Task: Identify if 'lodash-core' is legitimate
+→ Sandbox: Safely inspect package metadata
+→ Solution: Implement package verification logic
+→ Explanation: Learn why typosquatting works and detection patterns
+→ Badge: Unlock "Typosquatting Spotter" achievement
 ```
 
 ## Tech Stack
 
-- **Frontend Framework** – Next.js 14+ with React
-- **Styling** – Tailwind CSS + PostCSS
-- **Code Sandbox** – Sandpack (safe in-browser JavaScript execution)
-- **Language** – TypeScript
-- **Leaderboards** – GitHub API + Supabase (optional)
-- **Deployment** – Vercel-ready
+- **Frontend**: Next.js 14+ with TypeScript
+- **Styling**: Tailwind CSS + PostCSS
+- **Sandbox Runtime**: Sandpack (in-browser code execution)
+- **Leaderboards**: GitHub-based persistence
+- **Deployment**: Vercel-ready
 
 ## License
 
 MIT
+
+---
+
+**Get started**: [Deploy to Vercel](https://vercel.com/new) or run locally with `npm run dev`
